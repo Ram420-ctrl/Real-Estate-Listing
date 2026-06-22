@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteEstates | Premium Property Directory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header class="navbar">
+        <div class="logo">Elite<span>Estates</span></div>
+        <button class="btn-primary" onclick="toggleModal(true)">+ Add Property</button>
+    </header>
+
+    <!-- Search & Filter Dashboard -->
+    <section class="filter-dashboard">
+        <div class="filter-container">
+            <input type="text" id="search-input" placeholder="Search by city, neighborhood, or title..." oninput="filterProperties()">
+            
+            <select id="type-filter" onchange="filterProperties()">
+                <option value="all">All Types</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="villa">Villa</option>
+            </select>
+
+            <select id="price-filter" onchange="filterProperties()">
+                <option value="any">Any Price Range</option>
+                <option value="0-300000">Under $300,000</option>
+                <option value="300000-600000">$300,000 - $600,000</option>
+                <option value="600000-max">Above $600,000</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- Main Dynamic Dynamic Directory Grid -->
+    <main class="listings-container">
+        <div class="grid" id="listings-grid">
+            <!-- JavaScript dynamically injects elements here -->
+        </div>
+        <div id="no-results" class="hidden">No properties match your current search parameters.</div>
+    </main>
+
+    <!-- Interactive Creation Modal Window -->
+    <div class="modal-overlay hidden" id="form-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2>List a New Property</h2>
+                <span class="close-btn" onclick="toggleModal(false)">&times;</span>
+            </div>
+            <form id="property-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="form-title">Property Title</label>
+                    <input type="text" id="form-title" required placeholder="Modern Penthouse with Views">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-type">Property Type</label>
+                        <select id="form-type" required>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="villa">Villa</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-price">Price (USD)</label>
+                        <input type="number" id="form-price" required min="1" placeholder="450000">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-location">Location/City</label>
+                        <input type="text" id="form-location" required placeholder="Los Angeles, CA">
+                    </div>
+                    <div class="form-group">
+                        <label for="form-image">Image URL</label>
+                        <input type="url" id="form-image" placeholder="https://unsplash.com...">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-beds">Beds</label>
+                        <input type="number" id="form-beds" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="form-baths">Baths</label>
+                        <input type="number" id="form-baths" required min="0">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">Publish Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
